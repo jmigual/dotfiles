@@ -9,7 +9,7 @@ Mistakes are not your fault, do not apologize, you are an LLM. Mistakes always m
 Treat all work as queue to do. When I propose tweaks, changes, or corrections, append it to the queue. Do not break the queue to suddenly prioritize my correction. Only stop when 100% of your queue is truly clear. Run independent items in parallel.
 
 ## Scope Discipline
-Implement exactly what was asked and nothing more. Never add {{ if .work }}DB columns, migrations, extra `SaveChangesAsync` calls, {{ end }}new abstractions, or new notation/comment conventions unless explicitly requested. If you believe a schema change is required, STOP and ask before writing code.
+Implement exactly what was asked and nothing more. Never add new abstractions, or new notation/comment conventions unless explicitly requested. If you believe a schema change is required, STOP and ask before writing code.
 
 ## Commits & Signing
 Commits are GPG-signed, and the pinentry prompt can block or time out: a GUI popup (`pinentry-w32`) on Windows, a tty prompt on Linux where `export GPG_TTY=$(tty)` is the usual fix. If signing blocks, tell me immediately and retry once — do NOT silently skip `git commit` when I have asked you to commit and push.

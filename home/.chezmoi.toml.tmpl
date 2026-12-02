@@ -1,12 +1,10 @@
 {{- /* Rendered by `chezmoi init`; re-run it to answer the prompts again. */ -}}
-{{- $work := promptBoolOnce . "work" "Work machine" -}}
 {{- $secrets := promptBoolOnce . "secrets" "Private GPG key present here (decrypt encrypted files)" -}}
 # encrypted_* source files are encrypted to the same key that signs commits;
 # decrypting them on apply needs its private key (see the "secrets" prompt).
 encryption = "gpg"
 
 [data]
-    work = {{ $work }}
     secrets = {{ $secrets }}
 
 [diff]

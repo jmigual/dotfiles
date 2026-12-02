@@ -22,14 +22,9 @@
     path = ~/.config/git/github.config
 
 [core]
-{{ if .work }}
-    # Clouding uses CRLF for their code and relies on it
-    autocrlf = true
-{{- else }}
-    # Always use LF as line endings for non-work computer
+    # Always use LF as line endings
     autocrlf = false
     eol = "lf"
-{{- end }}
 
     # Use custom `.gitignore` and `.gitattributes`.
     excludesfile = "~/.gitignore"

@@ -14,12 +14,11 @@ CODEX = SOURCE / "dot_codex"
 CHEZMOI = shutil.which("chezmoi")
 
 
-def render(path, *, os_name="linux", home_dir="/home/test user", work=False,
+def render(path, *, os_name="linux", home_dir="/home/test user",
            existing=""):
     template = (
         '{{- $_ := set .chezmoi "os" ' + json.dumps(os_name) + ' -}}\n'
         '{{- $_ := set .chezmoi "homeDir" ' + json.dumps(home_dir) + ' -}}\n'
-        '{{- $_ := set . "work" ' + json.dumps(work) + ' -}}\n'
         + path.read_text(encoding="utf-8")
     )
     result = subprocess.run(
@@ -137,15 +136,6 @@ args = ["serve", "--mcp"]
         self.assertNotIn("@coding-style.md", instructions)
         self.assertNotIn("@RTK.md", instructions)
         self.assertIn('"$coa-ship"', render(CODEX / "skills/coa-ship/SKILL.md.tmpl"))
-
-    def test_work_sections_only_render_on_work_machines(self):
-        for work, expected in ((False, self.assertNotIn), (True, self.assertIn)):
-            with self.subTest(work=work):
-                instructions = render(CODEX / "AGENTS.md.tmpl", work=work)
-                expected("SaveChangesAsync", instructions)
-                self.assertIn("## Scope Discipline", instructions)
-                self.assertIn("## Merge / Pull Requests", instructions)
-                self.assertIn("## Worktrees", instructions)
 
     @unittest.skipUnless(shutil.which("node") and shutil.which("rtk"), "node and RTK required")
     def test_rtk_rewrites_and_leaves_already_wrapped_commands_alone(self):

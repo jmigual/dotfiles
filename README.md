@@ -14,7 +14,7 @@ On Linux/Unix:
 sh -c "$(curl -fsLS chezmoi.io/get)" -- -b $HOME/.local/bin init --apply jmigual 
 ```
 
-This will download chezmoi in the `~/.local/bin/` folder, initialize the repository and apply the configuration. The configuration will be stored in the `~/.local/share/chezmoi` directory. `init` asks whether this is a work machine; answer again later with `chezmoi init` (or `chezmoi init --promptBool work=true`).
+This will download chezmoi in the `~/.local/bin/` folder, initialize the repository and apply the configuration. The configuration will be stored in the `~/.local/share/chezmoi` directory.
 
 ## Documentation
 
