@@ -14,7 +14,7 @@ On Linux/Unix:
 sh -c "$(curl -fsLS chezmoi.io/get)" -- -b $HOME/.local/bin init --apply jmigual 
 ```
 
-This will download chezmoi in the `~/.local/bin/` folder, initialize the repository and apply the configuration. The configuration will be stored in the `~/.local/share/chezmoi` directory.
+This will download chezmoi in the `~/.local/bin/` folder, initialize the repository and apply the configuration. The configuration will be stored in the `~/.local/share/chezmoi` directory. On Linux, `init` asks which rclone mounts (`onedrive`, `onedrive-tue`, `nextcloud`) to install as systemd user services; each one needs its remote in `~/.config/rclone/rclone.conf`. Answer again later with `chezmoi init`.
 
 ## Documentation
 

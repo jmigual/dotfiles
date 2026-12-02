@@ -1,0 +1,28 @@
+[Unit]
+Description=Mount Nextcloud using rclone
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+ExecStartPre=-/usr/bin/mkdir -p %h/Nextcloud
+ExecStart=/home/linuxbrew/.linuxbrew/bin/rclone mount nextcloud: %h/Nextcloud \
+  --config %h/.config/rclone/rclone.conf \
+  --cache-dir %h/.cache/rclone \
+  --vfs-cache-mode full \
+  --vfs-cache-max-age 720h \
+  --vfs-cache-max-size 20G \
+  --vfs-read-ahead 128M \
+  --transfers 16 \
+  --checkers 16 \
+  --webdav-pacer-min-sleep 1ms \
+  --timeout 60s \
+  --contimeout 15s
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStopPost=-/usr/bin/fusermount3 -uz %h/Nextcloud
+Restart=always
+RestartSec=10
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target
+

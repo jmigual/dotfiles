@@ -1,0 +1,31 @@
+[Unit]
+Description=Mount OneDrive (personal) using rclone
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+ExecStartPre=-/usr/bin/mkdir -p %h/OneDrive
+ExecStart=/home/linuxbrew/.linuxbrew/bin/rclone mount onedrive: %h/OneDrive \
+  --config %h/.config/rclone/rclone.conf \
+  --cache-dir %h/.cache/rclone \
+  --vfs-cache-mode full \
+  --vfs-cache-max-age 720h \
+  --vfs-cache-max-size 20G \
+  --vfs-read-ahead 128M \
+  --dir-cache-time 72h \
+  --poll-interval 60s \
+  --onedrive-delta \
+  --vfs-refresh \
+  --onedrive-chunk-size 50Mi \
+  --timeout 60s \
+  --contimeout 15s \
+  "--exclude=/Personal Vault/**"
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStopPost=-/usr/bin/fusermount3 -uz %h/OneDrive
+Restart=always
+RestartSec=10
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target
+

@@ -31,6 +31,14 @@ starship_install.sh
 .config/systemd/user/default.target.wants/distrobox-dev.service
 {{ end }}
 
+# rclone mounts install only where `chezmoi init` selected them.
+{{ range list "onedrive" "onedrive-tue" "nextcloud" }}
+{{ if not (has . (get $ "rclone" | default list)) }}
+.config/systemd/user/rclone-{{ . }}.service
+.config/systemd/user/default.target.wants/rclone-{{ . }}.service
+{{ end }}
+{{ end }}
+
 # The VS Code wrapper runs the GUI installed in the dev distrobox.
 {{ if or (ne (dig "osRelease" "id" "" .chezmoi) "bazzite") (not (output "sh" "-c" "podman container exists dev && echo yes || true" | contains "yes")) }}
 .local/bin/code
