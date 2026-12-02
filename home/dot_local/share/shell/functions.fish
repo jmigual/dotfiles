@@ -148,3 +148,10 @@ function gpg-mode-gui
     systemctl --user set-environment DISPLAY=:1 WAYLAND_DISPLAY=wayland-0
     gpgconf --kill gpg-agent
 end
+
+# Close hc's shared SSH connections; after a VPN drop they stay open but hang, so hc reports "unreachable".
+function hc-reconnect
+    for s in /run/user/(id -u)/herdr-core/ssh-*
+        ssh -S $s -O exit _ 2>/dev/null
+    end
+end
