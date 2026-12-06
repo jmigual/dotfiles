@@ -1,5 +1,7 @@
 [Unit]
 Description=Start the dev distrobox at login, so shells do not print its setup checklist
+# distrobox links the host's Wayland and X11 sockets only at container start, so start after they exist.
+After=graphical-session.target
 
 [Service]
 Type=oneshot
@@ -10,4 +12,4 @@ ExecStart=/usr/bin/distrobox-enter -n dev -- true
 ExecStartPost=/bin/sh -c '/usr/bin/systemctl --user set-property --runtime "libpod-$$(/usr/bin/podman inspect -f {{.Id}} dev).scope" CPUWeight=idle'
 
 [Install]
-WantedBy=default.target
+WantedBy=graphical-session.target
