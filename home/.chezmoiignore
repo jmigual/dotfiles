@@ -28,7 +28,7 @@ starship_install.sh
 {{ if ne (dig "osRelease" "id" "" .chezmoi) "bazzite" }}
 .config/systemd/user/hc-.service.d/
 .config/systemd/user/distrobox-dev.service
-.config/systemd/user/default.target.wants/distrobox-dev.service
+.config/systemd/user/graphical-session.target.wants/
 {{ end }}
 
 # rclone mounts install only where `chezmoi init` selected them.
