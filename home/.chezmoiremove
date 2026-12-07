@@ -10,3 +10,5 @@
 .claude/agents/swe-subagent.md
 .claude/agents/qa-subagent.md
 .claude/agents/rug-orchestrator.md
+# The dev distrobox now shares the host's /run/user, so it no longer needs the host-bus override.
+.config/fish/conf.d/99_distrobox_dbus.fish

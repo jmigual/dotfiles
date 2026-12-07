@@ -21,7 +21,6 @@ windows_variables.ps1
 .zshenv
 .zshrc
 starship_install.sh
-distrobox_xdg_open.sh
 {{ end }}
 
 # Bazzite only: it does not allow changing the login shell, so herdr gets its shell here,
