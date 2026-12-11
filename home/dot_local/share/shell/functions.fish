@@ -138,14 +138,15 @@ function _fzf_compgen_dir
 end
 
 function gpg-mode-ssh
-    systemctl --user unset-environment DISPLAY WAYLAND_DISPLAY
+    # pinentry-qt also treats XDG_SESSION_TYPE=wayland as a display and then skips its curses fallback.
+    systemctl --user unset-environment DISPLAY WAYLAND_DISPLAY XDG_SESSION_TYPE
     gpgconf --kill gpg-agent
     set -gx GPG_TTY (tty)
-    gpg-connect-agent updatestartuptty /bye
+    env -u DISPLAY -u WAYLAND_DISPLAY -u XDG_SESSION_TYPE gpg-connect-agent updatestartuptty /bye
 end
 
 function gpg-mode-gui
-    systemctl --user set-environment DISPLAY=:1 WAYLAND_DISPLAY=wayland-0
+    systemctl --user set-environment DISPLAY=:1 WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland
     gpgconf --kill gpg-agent
 end
 
