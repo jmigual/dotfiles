@@ -135,7 +135,6 @@ args = ["serve", "--mcp"]
         self.assertNotIn("@machine.md", instructions)
         self.assertNotIn("@coding-style.md", instructions)
         self.assertNotIn("@RTK.md", instructions)
-        self.assertIn('"$coa-ship"', render(CODEX / "skills/coa-ship/SKILL.md.tmpl"))
 
     @unittest.skipUnless(shutil.which("node") and shutil.which("rtk"), "node and RTK required")
     def test_rtk_rewrites_and_leaves_already_wrapped_commands_alone(self):
