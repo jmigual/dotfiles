@@ -25,13 +25,13 @@ Everything else — searching, reading to understand, editing, suites, reviewing
 |---|---|---|
 | `architect` | Opus/high | Non-trivial scope, boundary crossing, or two viable approaches |
 | `coder` | Sonnet/high | Default implementation from a concrete spec |
-| `coder-deep` | Opus/xhigh | Complex, ambiguous, algorithmic, cross-cutting, high-risk; or `coder` failed review twice |
+| `coder-deep` | Opus/high | Complex, ambiguous, algorithmic, cross-cutting, high-risk; or `coder` failed review twice |
 | `reviewer` | Opus/high | Every change before it counts as done |
-| `reviewer-deep` | Opus/xhigh | Invariants, security, concurrency, data-loss paths |
+| `reviewer-deep` | Opus/high | Invariants, security, concurrency, data-loss paths |
 | `tester` | Sonnet/high | Run suites; write tests the reviewer found missing |
 | `Explore` + `model: haiku` | Haiku | Mechanical lookups |
 
-Pick the cheapest tier likely to finish reliably. xhigh is an escalation, never the default.
+Pick the cheapest tier likely to finish reliably. A deep agent is an escalation, never the default.
 
 ## Loop
 1. **Triage.** One-line restatement. Obvious one-file change → straight to `coder`. Unrelated
