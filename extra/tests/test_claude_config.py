@@ -83,6 +83,14 @@ class ClaudeAgentTests(unittest.TestCase):
         self.assertEqual(fresh["worktree"], {"baseRef": "head"})
         self.assertIn("SessionEnd", fresh["hooks"])
         self.assertEqual(fresh["autoMode"]["environment"][0], "$defaults")
+        self.assertNotIn("claudeMdExcludes", fresh)
+
+    def test_distrobox_skips_the_host_home_instructions(self):
+        for home_dir in ("/home/test/Documents/Distrobox/dev", "/var/home/test/Documents/Distrobox/dev"):
+            with self.subTest(home=home_dir):
+                settings = json.loads(render(CLAUDE / "modify_settings.json", home_dir=home_dir))
+                self.assertEqual(settings["claudeMdExcludes"],
+                                 ["/home/test/.claude/**", "/var/home/test/.claude/**"])
 
     @unittest.skipUnless(shutil.which("node") and shutil.which("serena-hooks"), "node and Serena required")
     def test_serena_remind_never_blocks(self):

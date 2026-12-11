@@ -87,4 +87,10 @@
 {{- $environment := get $autoMode "environment" | default (list "$defaults") -}}
 {{- if not (has $rtkNote $environment) }}{{ $_ := set $autoMode "environment" (append $environment $rtkNote) }}{{ end -}}
 {{- $_ := set $local "autoMode" $autoMode -}}
+{{- /* A distrobox home sits inside the host home, so Claude Code would also load the host's copy
+       of these instructions as a parent folder's. /home and /var/home are the same on Bazzite. */ -}}
+{{- if contains "/Documents/Distrobox/" .chezmoi.homeDir -}}
+{{-   $hostHome := index (splitList "/Documents/Distrobox/" .chezmoi.homeDir) 0 | trimPrefix "/var" -}}
+{{-   $_ := set $shared "claudeMdExcludes" (list (printf "%s/.claude/**" $hostHome) (printf "/var%s/.claude/**" $hostHome)) -}}
+{{- end -}}
 {{ mergeOverwrite $local $shared | toPrettyJson }}
