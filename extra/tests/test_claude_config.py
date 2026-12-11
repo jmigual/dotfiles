@@ -52,6 +52,8 @@ class ClaudeAgentTests(unittest.TestCase):
                     {"matcher": "", "hooks": [{"type": "command", "command": "local-hook"}]},
                     {"matcher": "", "hooks": [{"type": "command",
                                                "command": "serena-hooks remind --client=claude-code"}]},
+                    {"matcher": "", "hooks": [{"type": "command", "command":
+                        'cd ~ && mise exec -- node "/var/home/test user/.claude/hooks/serena-remind.mjs"'}]},
                     {"matcher": "Bash", "hooks": [{"type": "command", "command": "rtk hook claude"}]},
                 ],
                 "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "codegraph prompt-hook"}]}],
@@ -66,7 +68,8 @@ class ClaudeAgentTests(unittest.TestCase):
         pre = [h["command"] for e in settings["hooks"]["PreToolUse"] for h in e["hooks"]]
         self.assertNotIn("serena-hooks remind --client=claude-code", pre)
         node = "mise exec -- node" if shutil.which("mise") else "node"
-        self.assertEqual(pre.count(f'cd ~ && {node} "/home/test user/.claude/hooks/serena-remind.mjs"'), 1)
+        self.assertEqual([c for c in pre if "serena-remind.mjs" in c],
+                         [f'cd ~ && {node} "/home/test user/.claude/hooks/serena-remind.mjs"'])
         self.assertIn("local-hook", pre)
         self.assertNotIn("rtk hook claude", pre)
         environment = settings["autoMode"]["environment"]

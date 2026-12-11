@@ -49,7 +49,8 @@
        retry turn. With mise, the wrapper runs through `mise exec` from the home folder, so it
        gets the global Node: a session started in a project that pins Node (cldn pins Node 7,
        which cannot run the wrapper) puts that version ahead of the shims on PATH. Without mise
-       on Windows it runs as `node.exe`, since Git Bash runs hooks. */ -}}
+       on Windows it runs as `node.exe`, since Git Bash runs hooks. Local entries for the wrapper
+       are matched by file name, since the home folder is /home or /var/home on Bazzite. */ -}}
 {{- $node := ternary "node.exe" "node" (eq .chezmoi.os "windows") -}}
 {{- if lookPath "mise" }}{{ $node = "mise exec -- node" }}{{ end -}}
 {{- $remind := printf "cd ~ && %s \"%s/.claude/hooks/serena-remind.mjs\"" $node .chezmoi.homeDir -}}
@@ -61,7 +62,7 @@
   "SessionStart": [{"matcher": "", "hooks": [{"type": "command", "command": "serena-hooks activate --client=claude-code"}]}],
   "SessionEnd": [{"matcher": "", "hooks": [{"type": "command", "command": "serena-hooks cleanup --client=claude-code"}]}]
 }` ($remind | toJson)) -}}
-{{- $dropCommands := list "rtk hook claude" "codegraph prompt-hook" "serena-hooks remind --client=claude-code" (printf "node \"%s/.claude/hooks/serena-remind.mjs\"" .chezmoi.homeDir) (printf "node.exe \"%s/.claude/hooks/serena-remind.mjs\"" .chezmoi.homeDir) (printf "cd ~ && node \"%s/.claude/hooks/serena-remind.mjs\"" .chezmoi.homeDir) (printf "cd ~ && node.exe \"%s/.claude/hooks/serena-remind.mjs\"" .chezmoi.homeDir) -}}
+{{- $dropCommands := list "rtk hook claude" "codegraph prompt-hook" "serena-hooks remind --client=claude-code" -}}
 {{- range $event, $entries := $managedHooks -}}
 {{-   range $entries }}{{ range .hooks }}{{ $dropCommands = append $dropCommands .command }}{{ end }}{{ end -}}
 {{- end -}}
@@ -70,7 +71,7 @@
 {{-   $kept := list -}}
 {{-   range $entries -}}
 {{-     $entry := . }}{{ $drop := false -}}
-{{-     range .hooks }}{{ if has .command $dropCommands }}{{ $drop = true }}{{ end }}{{ end -}}
+{{-     range .hooks }}{{ if or (has .command $dropCommands) (contains "/.claude/hooks/serena-remind.mjs" (.command | default "")) }}{{ $drop = true }}{{ end }}{{ end -}}
 {{-     if not $drop }}{{ $kept = append $kept $entry }}{{ end -}}
 {{-   end -}}
 {{-   if $kept }}{{ $_ := set $hooks $event $kept }}{{ end -}}
