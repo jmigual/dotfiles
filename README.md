@@ -19,6 +19,7 @@ This will download chezmoi in the `~/.local/bin/` folder, initialize the reposit
 ## Documentation
 
 - [Codex setup and configuration](docs/codex.md)
+- [Troubleshooting](docs/troubleshooting.md)
 
 ## Tests
 
