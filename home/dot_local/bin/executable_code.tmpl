@@ -17,7 +17,7 @@
 set -u
 
 BOX='dev'
-BOX_CODE='{{ .chezmoi.homeDir }}/Documents/Distrobox/dev/.local/bin/code'
+BOX_CODE='/usr/bin/code'
 HOST_CODE='{{ .chezmoi.homeDir }}/.local/bin/code'
 
 if [ -n "${CONTAINER_ID:-}" ]; then
