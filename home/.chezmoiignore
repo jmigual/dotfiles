@@ -73,5 +73,4 @@ starship_install.sh
 .codex/
 .copilot/
 .config/git/github.config
-AppData/Roaming/gnupg/gpg.conf
 {{ end }}

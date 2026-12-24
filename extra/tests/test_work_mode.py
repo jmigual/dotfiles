@@ -77,6 +77,12 @@ class WorkModeTests(unittest.TestCase):
                 self.assertNotIn(text, render("dot_gitconfig.tmpl", WORK))
                 self.assertIn(text, render("dot_gitconfig.tmpl", PERSONAL))
 
+    def test_work_gpg_config_has_no_default_key(self):
+        path = "AppData/Roaming/gnupg/gpg.conf.tmpl"
+        self.assertIn("default-key", render(path, PERSONAL))
+        self.assertNotIn("default-key", render(path, WORK))
+        self.assertIn("use-agent", render(path, WORK))
+
     def test_work_init_asks_only_the_work_question(self):
         template = (SOURCE / ".chezmoi.toml.tmpl").read_text(encoding="utf-8")
         prompt = "Work computer (skip downloads and personal setup)=true"
