@@ -138,7 +138,7 @@ campushome 127.0.0.1
 ### Claude Code
 
 Claude Code's instructions (`CLAUDE.md`, `coding-style.md`), agents, skills, and settings are managed under `home/dot_claude`.
-`settings.json` is a modify template: it merges the shared keys (model, effort, auto mode, hooks, plugin toggles, claude.ai connectors disabled) and keeps everything else local.
+`settings.json` is a modify template: it merges the shared keys (model, effort, auto mode, blocked secret files, hooks, plugin toggles, claude.ai connectors disabled) and keeps everything else local.
 `~/.claude/machine.md` is machine-local.
 Apply them with:
 

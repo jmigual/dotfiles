@@ -43,7 +43,7 @@ class ClaudeAgentTests(unittest.TestCase):
 
     def test_settings_merge_keeps_local_state_and_is_idempotent(self):
         original = json.dumps({
-            "permissions": {"allow": ["Bash(ls *)"], "defaultMode": "default"},
+            "permissions": {"allow": ["Bash(ls *)"], "deny": ["Read(//local)"], "defaultMode": "default"},
             "statusLine": {"type": "command", "command": "local-statusline"},
             "worktree": {"baseRef": "fresh"},
             "autoMode": {"environment": ["local-environment"]},
@@ -63,7 +63,10 @@ class ClaudeAgentTests(unittest.TestCase):
         first = render(CLAUDE / "modify_settings.json", existing=original)
         settings = json.loads(first)
         self.assertEqual(settings["worktree"], {"baseRef": "head"})
-        self.assertEqual(settings["permissions"], {"allow": ["Bash(ls *)"], "defaultMode": "auto"})
+        self.assertEqual(settings["permissions"]["allow"], ["Bash(ls *)"])
+        self.assertEqual(settings["permissions"]["defaultMode"], "auto")
+        self.assertEqual(settings["permissions"]["deny"][0], "Read(//local)")
+        self.assertIn("Read(//**/.env)", settings["permissions"]["deny"])
         self.assertEqual(settings["statusLine"]["command"], "local-statusline")
         pre = [h["command"] for e in settings["hooks"]["PreToolUse"] for h in e["hooks"]]
         self.assertNotIn("serena-hooks remind --client=claude-code", pre)
@@ -84,6 +87,7 @@ class ClaudeAgentTests(unittest.TestCase):
         self.assertIn("SessionEnd", fresh["hooks"])
         self.assertEqual(fresh["autoMode"]["environment"][0], "$defaults")
         self.assertNotIn("claudeMdExcludes", fresh)
+        self.assertIn("Read(//**/.ssh/id_*)", fresh["permissions"]["deny"])
 
     def test_distrobox_skips_the_host_home_instructions(self):
         for home_dir in ("/home/test/Documents/Distrobox/dev", "/var/home/test/Documents/Distrobox/dev"):
