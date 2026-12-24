@@ -1,7 +1,11 @@
 {{- /* Rendered by `chezmoi init`; re-run it to answer the prompts again. */ -}}
-{{- $secrets := promptBoolOnce . "secrets" "Private GPG key present here (decrypt encrypted files)" -}}
+{{- $work := promptBoolOnce . "work" "Work computer (skip scripts and personal setup)" -}}
+{{- $secrets := false -}}
 {{- $rclone := list -}}
-{{- if eq .chezmoi.os "linux" -}}
+{{- if not $work -}}
+{{-   $secrets = promptBoolOnce . "secrets" "Private GPG key present here (decrypt encrypted files)" -}}
+{{- end -}}
+{{- if and (not $work) (eq .chezmoi.os "linux") -}}
 {{-   $rclone = promptMultichoiceOnce . "rclone" "rclone mounts to install" (list "onedrive" "onedrive-tue" "nextcloud") (list) -}}
 {{- end -}}
 # encrypted_* source files are encrypted to the same key that signs commits;
@@ -9,6 +13,7 @@
 encryption = "gpg"
 
 [data]
+    work = {{ $work }}
     secrets = {{ $secrets }}
     rclone = {{ $rclone | toToml }}
 

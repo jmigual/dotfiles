@@ -13,6 +13,7 @@
 
 [user]
     name = "Joan Marcè i Igual"
+{{- if not (get . "work") }}
     signingkey = "EEB60A0C793F1E65655F62DC2559F2CEBECE4960"
 
 # GitHub config sets the user.email to jmigual@users.noreply.github.com
@@ -20,6 +21,7 @@
     path = ~/.config/git/github.config
 [includeIf "hasconfig:remote.*.url:*://github.com/**"]
     path = ~/.config/git/github.config
+{{- end }}
 
 [core]
     # Always use LF as line endings
@@ -69,7 +71,9 @@
     defaultBranch = "main"
 
 [commit]
+{{- if not (get . "work") }}
     gpgsign = true
+{{- end }}
     # Show the diff in the commit message editor.
     verbose = true
 

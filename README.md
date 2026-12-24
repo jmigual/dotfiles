@@ -16,9 +16,31 @@ sh -c "$(curl -fsLS chezmoi.io/get)" -- -b $HOME/.local/bin init --apply jmigual
 
 This will download chezmoi in the `~/.local/bin/` folder, initialize the repository and apply the configuration. The configuration will be stored in the `~/.local/share/chezmoi` directory. On Linux, `init` asks which rclone mounts (`onedrive`, `onedrive-tue`, `nextcloud`) to install as systemd user services; each one needs its remote in `~/.config/rclone/rclone.conf`. Answer again later with `chezmoi init`.
 
+### Work computers
+
+`chezmoi init` first asks whether this is a work computer. If you answer yes, chezmoi runs no scripts, downloads no plugins, and skips the AI tool config, rclone mounts, SSH hosts, admin tools and personal git identity. Get chezmoi from a source that IT allows, then run:
+
+```sh
+chezmoi init jmigual
+chezmoi diff
+chezmoi apply
+```
+
+Put the work identity in `~/.config/git/local`, which chezmoi does not manage:
+
+```ini
+[user]
+    email = you@company.example
+```
+
+Work mode does not delete files that an earlier personal setup installed, so choose it on the first `init`. To change the answer, run `chezmoi init --prompt`.
+
+[extra/scripts/README.md](extra/scripts/README.md) explains how to do the skipped setup by hand.
+
 ## Documentation
 
 - [Codex setup and configuration](docs/codex.md)
+- [Install scripts](extra/scripts/README.md)
 - [Troubleshooting](docs/troubleshooting.md)
 
 ## Tests

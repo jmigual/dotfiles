@@ -1,3 +1,4 @@
+{{ if not (get . "work") }}
 {{ if ne .chezmoi.os "windows" }}
 [".local/share/shell/plugins/zsh-syntax-highlighting"]
     type = "archive"
@@ -15,3 +16,4 @@
     url = "https://github.com/RinDig/icm-architect/archive/8bc2f5610d3843b3ffa31a142effe6b6337fef3c.tar.gz"
     exact = true
     stripComponents = 1
+{{ end }}

@@ -1,5 +1,7 @@
 # Targets chezmoi deletes on apply: files this repo used to manage, or that installers add.
 .config/fish/conf.d/fnm.fish
+# Work computers keep their own AI tool config.
+{{ if not (get . "work") }}
 .claude/skills/setup-serena/
 # The removed ship skill, and the coa-ship name it had later.
 .claude/skills/ship/
@@ -12,5 +14,6 @@
 .claude/agents/swe-subagent.md
 .claude/agents/qa-subagent.md
 .claude/agents/rug-orchestrator.md
+{{ end }}
 # The dev distrobox now shares the host's /run/user, so it no longer needs the host-bus override.
 .config/fish/conf.d/99_distrobox_dbus.fish

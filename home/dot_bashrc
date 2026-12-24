@@ -39,7 +39,7 @@ if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
     debian_chroot=$(cat /etc/debian_chroot)
 fi
 
-eval "$(starship init bash)"
+command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"
 command -v mise >/dev/null 2>&1 && eval "$(mise activate bash)"
 
 # If this is an xterm set the title to user@host:dir

@@ -1,5 +1,5 @@
 # Start starship
-eval "$(starship init zsh)"
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
 
 # History (zsh keeps none unless HISTFILE is set)
@@ -14,8 +14,12 @@ setopt rm_star_silent
 
 source "${CUSTOM_SHELL_DIR}/interactive.sh"
 
-source "${CUSTOM_SHELL_DIR}/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "${CUSTOM_SHELL_DIR}/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+# Work computers do not download the plugins.
+for _plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    _plugin="${CUSTOM_SHELL_DIR}/plugins/${_plugin}/${_plugin}.zsh"
+    [[ -f "$_plugin" ]] && source "$_plugin"
+done
+unset _plugin
 
 # Best part of the file
 command -v fortune >/dev/null 2>&1 && command -v cowsay >/dev/null 2>&1 && fortune -s | xargs -0 cowsay

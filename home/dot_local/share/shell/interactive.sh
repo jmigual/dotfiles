@@ -4,8 +4,8 @@ source "${CUSTOM_SHELL_DIR}/functions.sh"
 
 case "$(uname -s)" in
     Linux*)     
-		# Check if WSL
-		if cat /proc/version | grep -qi Microsoft; then
+		# Check if WSL (work computers do not have the relay)
+		if cat /proc/version | grep -qi Microsoft && [ -f "${CUSTOM_SHELL_DIR}/gpg-agent-relay2.sh" ]; then
             source "${CUSTOM_SHELL_DIR}/gpg-agent-relay2.sh"
 		else
 			export GPG_TTY=$(tty)

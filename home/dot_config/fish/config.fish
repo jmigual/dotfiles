@@ -1,7 +1,9 @@
 # Source first thing to load the PATH
 set -x CUSTOM_SHELL_DIR "$HOME/.local/share/shell"
 
-starship init fish | source
+if command -vq starship
+    starship init fish | source
+end
 
 source "$CUSTOM_SHELL_DIR/alias.fish"
 source "$CUSTOM_SHELL_DIR/functions.fish"

@@ -62,3 +62,17 @@ starship_install.sh
 {{ if not (get . "secrets") }}
 .ssh/config.d/
 {{ end }}
+
+# Work computers get no scripts, downloads, AI tool config, personal identity or admin tools.
+# extra/scripts/README.md explains how to do the skipped setup by hand.
+{{ if get . "work" }}
+starship_install.sh
+windows_variables.ps1
+.local/share/shell/gpg-agent-relay2.*
+.local/bin/card-*.ps1
+.claude/
+.codex/
+.copilot/
+.config/git/github.config
+AppData/Roaming/gnupg/gpg.conf
+{{ end }}

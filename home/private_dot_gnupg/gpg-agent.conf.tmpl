@@ -1,4 +1,4 @@
-{{ if contains "WSL" (get .chezmoi.kernel "osrelease") }}
+{{ if and (contains "WSL" (get .chezmoi.kernel "osrelease")) (not (get . "work")) }}
 pinentry-program "/mnt/c/Program Files/Gpg4win/bin/pinentry.exe"
 {{else}}
 enable-ssh-support
