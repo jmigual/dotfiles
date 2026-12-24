@@ -19,10 +19,10 @@ env_http_headers = { CONTEXT7_API_KEY = "CONTEXT7_API_KEY" }
 [mcp_servers.playwright]
 {{ if eq .chezmoi.os "windows" -}}
 command = "cmd"
-args = ["/d", "/c", "npx", "-y", "@playwright/mcp@latest"]
+args = ["/d", "/c", "npx", "-y", "@playwright/mcp@0.0.88"]
 {{ else -}}
 command = "npx"
-args = ["-y", "@playwright/mcp@latest"]
+args = ["-y", "@playwright/mcp@0.0.88"]
 {{ end -}}
 startup_timeout_sec = 60
 

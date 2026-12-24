@@ -54,6 +54,7 @@ class CodexConfigTests(unittest.TestCase):
                 self.assertEqual("windows" in config, os_name == "windows")
                 expected = "cmd" if os_name == "windows" else "npx"
                 self.assertEqual(config["mcp_servers"]["playwright"]["command"], expected)
+                self.assertRegex(config["mcp_servers"]["playwright"]["args"][-1], r"^@playwright/mcp@\d")
                 hooks = json.loads(render(CODEX / "hooks.json.tmpl",
                                           os_name=os_name, home_dir=home_dir))["hooks"]
                 command = hooks["PreToolUse"][0]["hooks"][0]["command"]
