@@ -1,4 +1,4 @@
-"""Validate that work mode installs no scripts, downloads, AI config or personal identity."""
+"""Validate that work mode installs no downloads, AI config or personal identity."""
 
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ PERSONAL = {"work": False, "secrets": False, "rclone": []}
 WORK = {"work": True, "secrets": False, "rclone": []}
 SKIPPED = (".claude", ".codex", ".copilot", ".ssh/config.d", ".config/git/github.config",
            ".local/share/shell/gpg-agent-relay2.sh", ".local/share/shell/gpg-agent-relay2.fish",
-           ".local/share/shell/plugins", "starship_install.sh", "windows_variables.ps1")
+           ".local/share/shell/plugins", "starship_install.sh")
 
 
 def chezmoi(*args, data=None):
@@ -45,7 +45,7 @@ class WorkModeTests(unittest.TestCase):
         for target in SKIPPED:
             with self.subTest(target=target):
                 self.assertFalse([t for t in work if t == target or t.startswith(target + "/")])
-        self.assertEqual(chezmoi("managed", "--include=scripts,externals,encrypted", data=WORK), "")
+        self.assertEqual(chezmoi("managed", "--include=externals,encrypted", data=WORK), "")
         for target in (".gitconfig", ".vimrc", ".config/starship.toml", ".config/lazygit/config.yml"):
             self.assertIn(target, work)
 
@@ -54,6 +54,12 @@ class WorkModeTests(unittest.TestCase):
         self.assertIn(".claude/settings.json", personal)
         self.assertIn(".codex/config.toml", personal)
         self.assertTrue(chezmoi("managed", "--include=scripts", data=PERSONAL))
+
+    def test_work_on_windows_keeps_the_variables_script(self):
+        ignore = (SOURCE / ".chezmoiignore").read_text(encoding="utf-8")
+        ignored = chezmoi("execute-template", '{{- $_ := set .chezmoi "os" "windows" -}}\n' + ignore, data=WORK)
+        self.assertNotIn("windows_variables.ps1", ignored)
+        self.assertIn("starship_install.sh", ignored)
 
     def test_work_has_no_external_downloads(self):
         self.assertEqual(render(".chezmoiexternal.toml", WORK).strip(), "")
@@ -73,7 +79,7 @@ class WorkModeTests(unittest.TestCase):
 
     def test_work_init_asks_only_the_work_question(self):
         template = (SOURCE / ".chezmoi.toml.tmpl").read_text(encoding="utf-8")
-        prompt = "Work computer (skip scripts and personal setup)=true"
+        prompt = "Work computer (skip downloads and personal setup)=true"
         rendered = chezmoi("execute-template", "--init", "--promptBool", prompt, template)
         self.assertIn("work = true", rendered)
         self.assertIn("secrets = false", rendered)

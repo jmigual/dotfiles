@@ -1,12 +1,12 @@
 # Install scripts
 
 How to run each install script, and how to get the same result by hand.
-On a work computer (`work = true` in `chezmoi init`) chezmoi runs no scripts and downloads nothing, so do only the parts that IT allows.
+On a work computer (`work = true` in `chezmoi init`) chezmoi downloads nothing and skips the starship script, so do only the parts that IT allows.
 Run the commands from the root of this repo (`chezmoi cd` opens it).
 
 ## Scripts chezmoi runs
 
-These live in `home/`. On a personal computer `chezmoi apply` runs them.
+These live in `home/`, and `chezmoi apply` runs them. Work mode skips the starship one.
 
 ### `run_once_starship_install.sh` (Linux)
 
@@ -20,7 +20,7 @@ Downloads the starship installer and puts `starship` in `~/.local/bin`. Without 
 Sets the user environment variables `GIT_SSH` and `XDG_*`. It needs no admin rights.
 
 - Run it: `pwsh home/run_onchange_windows_variables.ps1`
-- `GIT_SSH` points to `C:\Program Files\OpenSSH\ssh.exe`. If OpenSSH is not installed there, git over SSH stops working; remove the variable with `[Environment]::SetEnvironmentVariable("GIT_SSH", $null, "User")`.
+- `GIT_SSH` points to `C:\Program Files\OpenSSH\ssh.exe`, and is set only if that file exists. If you install OpenSSH later, run the script again by hand.
 
 ## Scripts to run by hand
 

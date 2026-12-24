@@ -18,7 +18,7 @@ This will download chezmoi in the `~/.local/bin/` folder, initialize the reposit
 
 ### Work computers
 
-`chezmoi init` first asks whether this is a work computer. If you answer yes, chezmoi runs no scripts, downloads no plugins, and skips the AI tool config, rclone mounts, SSH hosts, admin tools and personal git identity. Get chezmoi from a source that IT allows, then run:
+`chezmoi init` first asks whether this is a work computer. If you answer yes, chezmoi downloads nothing, and skips the AI tool config, rclone mounts, SSH hosts, admin tools and personal git identity. Get chezmoi from a source that IT allows, then run:
 
 ```sh
 chezmoi init jmigual

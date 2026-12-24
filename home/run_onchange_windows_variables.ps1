@@ -1,5 +1,9 @@
 # Environment variables to use gpg-agent with ssh on Windows
-[Environment]::SetEnvironmentVariable("GIT_SSH", "C:\Program Files\OpenSSH\ssh.exe", "User") 
+# Git over SSH fails when GIT_SSH points to a missing file.
+$ssh = "C:\Program Files\OpenSSH\ssh.exe"
+if (Test-Path $ssh) {
+    [Environment]::SetEnvironmentVariable("GIT_SSH", $ssh, "User")
+}
 
 # Set XDG variables
 [Environment]::SetEnvironmentVariable("XDG_CONFIG_HOME", "$env:USERPROFILE\.config", "User")
