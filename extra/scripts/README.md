@@ -61,4 +61,4 @@ Connects WSL to the gpg-agent on Windows. It needs `socat`, `ss` and [`wsl2-ssh-
 
 ### AI tools
 
-Work mode does not install the Claude Code, Codex and Copilot config. See [LLMs](../../README.md#llms) for the personal setup.
+Work mode installs the Claude Code, Codex and Copilot config only for the tools you select in `chezmoi init`. It never installs the tools, their plugins or the `icm-architect` skill. See [LLMs](../../README.md#llms) for the personal setup.

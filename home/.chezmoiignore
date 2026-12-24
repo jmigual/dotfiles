@@ -63,14 +63,17 @@ starship_install.sh
 .ssh/config.d/
 {{ end }}
 
-# Work computers get no downloads, AI tool config, personal identity or admin tools.
+# Work computers get no downloads, personal identity or admin tools,
+# and only the AI tool config that `chezmoi init` allowed.
 # extra/scripts/README.md explains how to do the skipped setup by hand.
 {{ if get . "work" }}
 starship_install.sh
 .local/share/shell/gpg-agent-relay2.*
 .local/bin/card-*.ps1
-.claude/
-.codex/
-.copilot/
 .config/git/github.config
+{{ range list "claude" "codex" "copilot" }}
+{{ if not (has . (get $ "work_ai_tools" | default list)) }}
+.{{ . }}/
+{{ end }}
+{{ end }}
 {{ end }}

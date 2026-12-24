@@ -2,7 +2,10 @@
 {{- $work := promptBoolOnce . "work" "Work computer (skip downloads and personal setup)" -}}
 {{- $secrets := false -}}
 {{- $rclone := list -}}
-{{- if not $work -}}
+{{- $workAiTools := list -}}
+{{- if $work -}}
+{{-   $workAiTools = promptMultichoiceOnce . "work_ai_tools" "AI tools IT allows here" (list "claude" "codex" "copilot") (list) -}}
+{{- else -}}
 {{-   $secrets = promptBoolOnce . "secrets" "Private GPG key present here (decrypt encrypted files)" -}}
 {{- end -}}
 {{- if and (not $work) (eq .chezmoi.os "linux") -}}
@@ -14,6 +17,7 @@ encryption = "gpg"
 
 [data]
     work = {{ $work }}
+    work_ai_tools = {{ $workAiTools | toToml }}
     secrets = {{ $secrets }}
     rclone = {{ $rclone | toToml }}
 
